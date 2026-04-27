@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Summary</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f4f4;
+            padding: 50px;
+        }
+
+        .summary-box {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #4CAF50;
+        }
+
+        .detail {
+            margin-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="summary-box">
+        <h2>Order Summary</h2>
+        <div id="displayArea"></div>
+        <p><strong>Thank you for supporting our STEM Fair project!</strong></p>
+        <button onclick="window.location.href='preorder.html'" style="width:100%; padding:10px; cursor:pointer;">Back to Order</button>
+    </div>
+
+    <script>
+        function getCookie(name) {
+            let matches = document.cookie.match(new RegExp(
+                "(?:^|; )" + name.replace(/([\.$?*|{}\(\)\[\]\\\/\+^])/g, '\\$1') + "=([^;]*)"
+            ));
+            return matches ? decodeURIComponent(matches[1]) : "";
+        }
+
+        window.onload = function() {
+            const name = getCookie("customerName") || localStorage.getItem("customerName");
+            const product = localStorage.getItem("productName");
+            const price = parseFloat(localStorage.getItem("productPrice"));
+            const qty = parseInt(localStorage.getItem("quantity"));
+            const method = localStorage.getItem("pickup");
+            const addr = localStorage.getItem("address");
+
+            const total = price * qty;
+
+            let html = `
+                <p class="detail"><strong>Customer:</strong> ${name}</p>
+                <p class="detail"><strong>Product:</strong> ${product}</p>
+                <p class="detail"><strong>Quantity:</strong> ${qty}</p>
+                <p class="detail"><strong>Total Amount:</strong> PHP ${total}</p>
+                <p class="detail"><strong>Pickup Method:</strong> ${method}</p>
+            `;
+
+            if (method === "Delivery") {
+                html += `<p class="detail"><strong>Address:</strong> ${addr}</p>`;
+            }
+
+            document.getElementById("displayArea").innerHTML = html;
+        };
+        </Script>
+
+</body>
+</html>
